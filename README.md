@@ -1,5 +1,3 @@
-Replace the entire contents of README.md with the following:
-
 # SyncPad 🚀
 
 A high-performance, real-time collaborative code editor powered by CRDTs (Yjs), Monaco Editor, in-browser WebAssembly Python execution (Pyodide), and live sandboxed previews.
@@ -35,7 +33,7 @@ SyncPad lets multiple people edit the same file simultaneously — live, with ze
 
 ## 📁 Repository Structure
 
-\`\`\`
+```
 SyncPad/
 ├── client/                     # React + Vite Frontend
 │   ├── src/
@@ -58,27 +56,27 @@ SyncPad/
 │
 ├── render.yaml                 # Root Render blueprint
 └── package.json                # Monorepo workspaces configuration
-\`\`\`
+```
 
 ---
 
 ## 💻 Local Development
 
 ### 1. Install Dependencies
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
 ### 2. Start Both Services
 Run both client and server in separate terminal tabs:
 
-\`\`\`bash
+```bash
 # Terminal 1: Start WebSocket Server (Port 1234)
 npm run dev:server
 
 # Terminal 2: Start Vite Client (Port 5173)
 npm run dev:client
-\`\`\`
+```
 
 Open `http://localhost:5173` in your browser.
 
@@ -154,5 +152,3 @@ Deploying SyncPad takes two steps:
 ## 📄 License
 
 MIT License.
-
-After updating README.md, commit and push this change to GitHub.
