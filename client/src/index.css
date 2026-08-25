@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+body {
+  @apply bg-gray-950 text-gray-100 antialiased;
+}
+
+/* Yjs Monaco Remote Cursor & Selection Styling */
+.yRemoteSelection {
+  background-color: rgba(59, 130, 246, 0.2);
+  border-radius: 2px;
+}
+
+.yRemoteSelectionHead {
+  position: absolute;
+  border-left: 2px solid;
+  border-color: inherit;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.yRemoteSelectionHead::after {
+  position: absolute;
+  content: ' ';
+  border: 3px solid;
+  border-color: inherit;
+  border-radius: 4px;
+  left: -4px;
+  top: -5px;
+}
