@@ -7,7 +7,24 @@ import type { ConnectionStatus, AwarenessUser, ConnectedUser } from '../types';
 import { getRandomColor, generateGuestName } from '../utils/awareness';
 import { BOILERPLATES, isContentEmptyOrBoilerplate } from '../utils/boilerplates';
 
-const WS_SERVER_URL = 'ws://localhost:1234';
+/**
+ * Resolves the WebSocket URL from environment variables or defaults to localhost.
+ * Automatically converts https:// -> wss:// and http:// -> ws:// if needed.
+ */
+function getWebSocketUrl(): string {
+  const envUrl = import.meta.env.VITE_WEBSOCKET_URL;
+  if (!envUrl) return 'ws://localhost:1234';
+
+  if (envUrl.startsWith('https://')) {
+    return envUrl.replace('https://', 'wss://');
+  }
+  if (envUrl.startsWith('http://')) {
+    return envUrl.replace('http://', 'ws://');
+  }
+  return envUrl;
+}
+
+const WS_SERVER_URL = getWebSocketUrl();
 
 interface UseYjsSyncReturn {
   /** Current WebSocket connection status */
@@ -28,7 +45,7 @@ interface UseYjsSyncReturn {
 
 /**
  * Custom hook that manages the entire Yjs lifecycle for a collaborative room:
- * - Creates a Y.Doc and WebsocketProvider
+ * - Creates a Y.Doc and WebsocketProvider connecting to WS_SERVER_URL
  * - Sets up awareness with a random color + guest name
  * - Tracks connection status and connected users
  * - Connects Monaco editor seamlessly whenever either Monaco or Yjs is ready (no race conditions)
