@@ -151,4 +151,4 @@ Deploying SyncPad takes two steps:
 
 ## 📄 License
 
-MIT License.
+No `LICENSE` file is currently included in this repository.
