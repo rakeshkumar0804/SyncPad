@@ -47,7 +47,11 @@ export function OutputPanel({
       <div className="flex h-10 shrink-0 items-center justify-between border-b border-gray-800 bg-gray-900 px-4">
         <div className="flex items-center gap-3">
           {/* Tabs */}
+          <div role="tablist" aria-label="Output panel views" className="flex items-center gap-3">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'console'}
             onClick={() => onTabChange('console')}
             className={`flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
               activeTab === 'console'
@@ -65,6 +69,9 @@ export function OutputPanel({
 
           {showPreviewTab && (
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'preview'}
               onClick={() => onTabChange('preview')}
               className={`flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
                 activeTab === 'preview'
@@ -73,11 +80,14 @@ export function OutputPanel({
               }`}
             >
               <span>Live Preview</span>
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
             </button>
           )}
 
+          </div>
+
           {/* Status Indicator */}
+          <span role="status" aria-live="polite">
           {isRunning ? (
             <span className="flex items-center gap-1.5 text-xs text-yellow-400">
               <span className="h-2 w-2 animate-spin rounded-full border border-yellow-400 border-t-transparent" />
@@ -96,6 +106,7 @@ export function OutputPanel({
               <span>⚠️</span> Timed Out
             </span>
           ) : null}
+          </span>
 
           {/* Execution Time */}
           {executionTimeMs !== null && !isRunning && (
@@ -115,7 +126,9 @@ export function OutputPanel({
             </button>
           )}
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close output panel"
             title="Close Panel"
             className="rounded px-2 py-1 text-xs text-gray-400 transition-colors hover:bg-gray-800 hover:text-gray-200"
           >
